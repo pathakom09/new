@@ -7,6 +7,9 @@ import streamlit as st
 import webbrowser
 import time
 import random
+import os
+
+from app import BASE_DIR
 
 st.title("Top popular movies")
 @st.cache_data
@@ -17,7 +20,7 @@ def fetch_poster(movie_id):
     poster_path = data['poster_path']
     full_path = "https://image.tmdb.org/t/p/w500/" + poster_path
     return full_path
-movies_dictPath="C:\\Users\\ompat\\Downloads\\movie recomendation (2)\\movie recomendation\\movies_dict.pkl"
+movies_dictPath = os.path.join(BASE_DIR, "movies_dict.pkl")
 movies_dict = pickle.load(open(movies_dictPath, 'rb'))
 movies = pd.DataFrame(movies_dict)
 
@@ -37,7 +40,7 @@ with col1:
         movie_name = movies[movies['id'] == movie_id]['title'].values[0]
         movie_tags = movies[movies['id'] == movie_id]['tags'].values[0]
         movie_poster = fetch_poster(movie_id)
-        st.image(movie_poster, use_column_width=True)
+        st.image(movie_poster, use_container_width=True)
         st.write(movie_name)
         info = st.button("click for description", key=f"info_button_{movie_id}")
         if info:
@@ -57,7 +60,7 @@ with col2:
         movie_name = movies[movies['id'] == movie_id]['title'].values[0]
         movie_tags = movies[movies['id'] == movie_id]['tags'].values[0]
         movie_poster = fetch_poster(movie_id)
-        st.image(movie_poster, use_column_width=True)
+        st.image(movie_poster, use_container_width=True)
         st.write(movie_name)
 
         info = st.button("click for description", key=f"info_button_{movie_id}")
@@ -78,7 +81,7 @@ with col3:
         movie_name = movies[movies['id'] == movie_id]['title'].values[0]
         movie_tags = movies[movies['id'] == movie_id]['tags'].values[0]
         movie_poster = fetch_poster(movie_id)
-        st.image(movie_poster, use_column_width=True)
+        st.image(movie_poster,use_container_width=True)
         st.write(movie_name)
         info = st.button("click for description", key=f"info_button_{movie_id}")
 
