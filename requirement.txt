@@ -4,3 +4,4 @@ requests
 bokeh
 scikit-learn
 nltk
+gdown
