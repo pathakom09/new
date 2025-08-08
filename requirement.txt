@@ -4,4 +4,4 @@ requests
 bokeh
 scikit-learn
 nltk
-gdown==5.1.0
+gdown
