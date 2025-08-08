@@ -3,6 +3,7 @@ import streamlit as st
 import requests
 import pandas as pd
 import os
+import gdown
 
 # ==============================
 # Function to fetch movie poster
@@ -38,13 +39,18 @@ def recommend(movie):
 BASE_DIR = os.path.dirname(__file__)
 movies_dictPath = os.path.join(BASE_DIR, "movies_dict.pkl")
 similarityPath = os.path.join(BASE_DIR, "similarity.pkl")
-
 with open(movies_dictPath, 'rb') as f:
     movies_dict = pickle.load(f)
 
+# Download similarity.pkl from Google Drive if not present
+if not os.path.exists(similarityPath):
+    file_id = "1axfQYwDo_8DZ5_Q_NMH8UfoalgY34WG2"
+    url = f"https://drive.google.com/uc?id={file_id}"
+    gdown.download(url, similarityPath, quiet=False)
+
+# Load similarity
 with open(similarityPath, 'rb') as f:
     similarity = pickle.load(f)
-
 movies = pd.DataFrame(movies_dict)
 
 # ==============================
